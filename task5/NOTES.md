@@ -11,7 +11,8 @@ resource "aws_iam_role" "roleC" {  name               = "roleC"  assume_role_pol
 
 1. **Wrong trusted principal:**  IAM user ARN ending in /user/roleB. But Task 3 defines roleB as an IAM role, so the ARN must end in :role/roleB. Not with user/roleB
 2. **S3 access:** s3:* with Resource = "*" grants access to all S3 buckets. Task 3 requires access to one specific bucket only.
-   
+
+**Fixed:**
 data "aws_iam_policy_document" "roleC_trust" {
 statement {
 effect  = "Allow"   
