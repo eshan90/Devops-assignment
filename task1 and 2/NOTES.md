@@ -9,7 +9,7 @@
 - Outputs return maps keyed by instance name.
 
 ## Protected instance and rationale
-`batch-prod-01` is protected. It represents a production batch-processing host, so accidental Terraform destruction could interrupt scheduled processing or affect data workflows. `prevent_destroy` is a Terraform plan/apply guardrail, not a backup or HA solution.
+`batch-prod-01` is protected. It represents a production batch-processing host, so accidental Terraform destruction could interrupt scheduled processing or affect data workflows. `prevent_destroy` is a Terraform plan/apply guardrail.
 
 To intentionally replace or destroy it, protection must be deliberately changed in code and the plan reviewed. Do not remove the protection casually.
 
@@ -19,7 +19,7 @@ To intentionally replace or destroy it, protection must be deliberately changed 
 3. The basic example defaults to subnet `subnet-07fc0fd9808fcf81b` and security group `sg-0b790cd8d2cb7ea53` in `us-east-1`. Override these values when using a different VPC or region. The module does not create networking resources or rely on a default VPC.
 4. Choose a security group with only the ingress and egress access the instances need. The configured default security group does not allow SSH from the internet.
 5. Confirm instance types and EBS volume types are available in the selected Availability Zone.
-6. The example includes io1 and io2 volumes with IOPS values.
+6. The example includes io1 and io2 volumes with IOPS values. (IO1 and IO2 not available in Free tier account, so I choose GP3 and GP2 volume)
 7. `prevent_destroy` does not protect against deletion outside Terraform or replace backups.
 
 ## Run the example
@@ -49,4 +49,4 @@ terraform plan -var='ami_id=ami-REPLACE_WITH_REAL_ID'
 terraform apply -var='ami_id=ami-REPLACE_WITH_REAL_ID'
 ```
 
-Review the plan before applying. EC2 and provisioned IOPS storage incur AWS charges.
+**Review the plan before applying. **
